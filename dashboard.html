@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><base href="./">
+<title>HELIOGRID — Dashboard</title><meta name="theme-color" content="#070B18"/>
+<style>
+:root{--txt:#EAF0FF;--muted:#A8B6D8;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.07);--r2:24px;
+--sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 var(--sans);color:var(--txt);
+background:radial-gradient(950px 620px at 16% 10%, rgba(41,98,255,.30), transparent 55%),
+radial-gradient(950px 620px at 86% 14%, rgba(34,211,238,.16), transparent 55%),
+linear-gradient(180deg,#070B18 0%,#060A16 70%,#070B18 100%);}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 18px 80px}
+.card{border:1px solid var(--line);border-radius:var(--r2);background:linear-gradient(180deg, rgba(12,18,48,.78), rgba(10,16,40,.78));
+box-shadow:0 20px 80px rgba(0,0,0,.55);padding:18px}
+a{color:inherit;text-decoration:none}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg, rgba(41,98,255,.95), rgba(35,230,168,.85));
+display:grid;place-items:center;border:1px solid rgba(255,255,255,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);
+background:rgba(255,255,255,.05);font-weight:950;cursor:pointer;white-space:nowrap}
+.btn.cta{background:linear-gradient(135deg, rgba(255,176,32,.98), rgba(255,106,43,.98));border-color:rgba(255,176,32,.40);color:#1B1206}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.small{font-size:12px;font-weight:850;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.kpi{padding:12px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.kpi b{display:block;font-size:16px;font-family:var(--mono)}
+.kpi span{font-size:12px;font-weight:900;color:var(--muted)}
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.03);margin-top:10px}
+th,td{padding:10px 12px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+th{color:var(--muted);font-weight:950} td{font-weight:850} tr:last-child td{border-bottom:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(35,230,168,.22);
+background:rgba(35,230,168,.10);color:#D7FFF2;font-weight:950;font-size:12px}
+</style></head><body>
+<div class="wrap"><div class="card">
+<div class="top">
+<div class="brand"><div class="logo">⚡</div><div><div style="font-weight:1000">HELIOGRID Dashboard</div><div class="small">All-in packages • prepaid credits • on-demand</div></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html">← Presale</a><a class="btn" href="live.html">Live Solar</a><button class="btn cta" onclick="alert('Mock: connect wallet')">Connect Wallet</button></div>
+</div>
+<div class="grid">
+<div class="card" style="box-shadow:none">
+<b>Account</b>
+<div class="small" style="margin-top:6px">Tier: <span class="pill">Standard</span> • Billing: per minute • Prepaid credits</div>
+<div class="kpis">
+<div class="kpi"><b>1,250</b><span>$HLG Balance (mock)</span></div>
+<div class="kpi"><b>420</b><span>Credits available</span></div>
+<div class="kpi"><b>0.00</b><span>Spend / min</span></div>
+</div>
+<div style="margin-top:12px">
+<b>Buy credits</b>
+<div class="small" style="margin-top:6px">$HLG → credits (mock)</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+<input value="100" style="flex:1;min-width:200px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--txt);font-weight:950;outline:none">
+<button class="btn cta" onclick="alert('Mock: swap')">Buy</button>
+</div>
+</div>
+</div>
+<div class="card" style="box-shadow:none">
+<b>All-in compute packages</b>
+<div class="small" style="margin-top:6px">Simple, predictable pricing. Pay upfront.</div>
+<table>
+<thead><tr><th>Package</th><th>Included</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><b>3090 Standard</b></td><td class="small">16 vCPU • 64GB • 500GB NVMe</td><td class="small" style="font-family:var(--mono)">0.12 USDC/h</td></tr>
+<tr><td><b>3090 Pro</b></td><td class="small">24 vCPU • 128GB • 1TB NVMe</td><td class="small" style="font-family:var(--mono)">0.15 USDC/h</td></tr>
+<tr><td><b>5090 Premium</b></td><td class="small">32 vCPU • 192GB • 2TB NVMe</td><td class="small" style="font-family:var(--mono)">0.39 USDC/h</td></tr>
+</tbody>
+</table>
+<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn cta" onclick="alert('Mock: start instance')">Start</button>
+<button class="btn" onclick="alert('Mock: stop')">Stop</button>
+<button class="btn" onclick="alert('Mock: logs')">Logs</button>
+</div>
+<div class="small" style="margin-top:10px">Real version: availability, uptime, per-minute billing.</div>
+</div>
+</div>
+</div></div></div>
+</body></html>

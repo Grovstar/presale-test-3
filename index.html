@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <base href="./">
+  <title>HELIOGRID — Presale</title>
+  <meta name="theme-color" content="#070B18"/>
+  <style>
+    :root{
+      --bg:#070B18; --bg2:#060A16;
+      --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.07);
+      --txt:#EAF0FF; --muted:#A8B6D8;
+      --blue:#2962FF; --cyan:#22D3EE; --green:#23E6A8; --amber:#FFB020; --orange:#FF6A2B; --violet:#9B5CFF;
+      --r2:24px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--txt); font:15px/1.55 var(--sans); overflow-x:hidden;
+      background:
+        radial-gradient(950px 620px at 16% 10%, rgba(41,98,255,.30), transparent 55%),
+        radial-gradient(950px 620px at 86% 14%, rgba(34,211,238,.16), transparent 55%),
+        radial-gradient(900px 700px at 55% 96%, rgba(255,176,32,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 70%, var(--bg) 100%);
+    }
+    body:before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.16;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size:64px 64px;
+      mask-image: radial-gradient(720px 420px at 42% 20%, black, transparent 70%);
+    }
+    a{color:inherit; text-decoration:none}
+    .topnote{background:rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.10); font-weight:900; font-size:12px; padding:10px 14px; text-align:center}
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter: blur(14px); background: rgba(7,11,24,.72); border-bottom:1px solid var(--line);}
+    .navin{max-width:1240px; margin:0 auto; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px;}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg, rgba(41,98,255,.95), rgba(35,230,168,.85));
+      display:grid;place-items:center;border:1px solid rgba(255,255,255,.14); box-shadow:0 18px 60px rgba(41,98,255,.20);}
+    .logo img{width:26px;height:26px}
+    .name{display:flex; flex-direction:column; line-height:1.05}
+    .name b{font-size:14px; letter-spacing:.4px}
+    .name span{font-size:11px; color:var(--muted); font-weight:850}
+    .navlinks{display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-weight:900}
+    .navlinks a:hover{color:var(--txt)}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:10px 14px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); font-weight:950; cursor:pointer; white-space:nowrap;
+      transition: transform .08s ease, border-color .2s ease;}
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.20)}
+    .btn.cta{background:linear-gradient(135deg, rgba(255,176,32,.98), rgba(255,106,43,.98)); border-color:rgba(255,176,32,.40); color:#1B1206; box-shadow:0 18px 55px rgba(255,176,32,.18);}
+    .btn.blue{background:linear-gradient(135deg, rgba(41,98,255,.95), rgba(34,211,238,.75)); border-color:rgba(41,98,255,.40); color:#081026; box-shadow:0 18px 55px rgba(41,98,255,.14);}
+    .wrap{max-width:1240px; margin:0 auto; padding:18px 18px 90px; position:relative; z-index:1}
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:16px; margin-top:16px}
+    @media (max-width:980px){.hero{grid-template-columns:1fr}}
+    .card{border:1px solid var(--line); border-radius:var(--r2); background:linear-gradient(180deg, rgba(12,18,48,.78), rgba(10,16,40,.78));
+      box-shadow:0 20px 80px rgba(0,0,0,.55); padding:18px; position:relative; overflow:hidden;}
+    .card:before{content:"";position:absolute;inset:-2px;pointer-events:none;opacity:.55;
+      background:radial-gradient(540px 280px at 20% 16%, rgba(41,98,255,.22), transparent 60%),
+               radial-gradient(480px 240px at 86% 18%, rgba(35,230,168,.14), transparent 60%);}
+    .card>*{position:relative}
+    .chipRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px}
+    .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+      padding:7px 10px;border-radius:999px;font-weight:900;font-size:12px}
+    .chip.b{border-color:rgba(41,98,255,.30);background:rgba(41,98,255,.12)}
+    .chip.g{border-color:rgba(35,230,168,.24);background:rgba(35,230,168,.10)}
+    .chip.o{border-color:rgba(255,176,32,.24);background:rgba(255,176,32,.10)}
+    .chip.v{border-color:rgba(155,92,255,.24);background:rgba(155,92,255,.10)}
+    h1{margin:10px 0 12px;font-size:46px;line-height:1.04;letter-spacing:-.9px}
+    @media (max-width:980px){h1{font-size:38px}}
+    .lead{max-width:72ch;color:var(--muted);font-size:16px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+    @media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{padding:12px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+    .kpi b{display:block;font-size:18px}
+    .kpi span{color:var(--muted);font-weight:900;font-size:12px}
+    .mediaGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    @media (max-width:980px){.mediaGrid{grid-template-columns:1fr}}
+    .media{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:rgba(255,255,255,.03);min-height:220px;position:relative}
+    .media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);filter:saturate(1.08) contrast(1.02)}
+    .cap{position:absolute;left:12px;bottom:12px;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:950;
+      background:rgba(7,11,24,.56);border:1px solid rgba(255,255,255,.18);backdrop-filter: blur(12px);}
+    .fallback{display:grid;place-items:center;height:100%;padding:18px;text-align:center;color:rgba(255,255,255,.85);font-weight:900;
+      background: radial-gradient(600px 240px at 30% 20%, rgba(41,98,255,.22), transparent 55%),
+                 radial-gradient(540px 240px at 80% 30%, rgba(35,230,168,.14), transparent 55%),
+                 rgba(255,255,255,.03);}
+    .small{font-size:12px;font-weight:850;color:var(--muted)}
+    .rows{display:grid;gap:8px;margin-top:10px}
+    .r{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:950}
+    .r b{color:var(--txt)}
+    .bar{height:12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);overflow:hidden}
+    .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg, var(--blue), var(--green));border-radius:999px}
+    .input{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+      color:var(--txt);font-weight:950;outline:none}
+    .section{margin-top:16px}
+    .h2{font-size:22px;font-weight:1000;margin:0}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    @media (max-width:980px){.grid3{grid-template-columns:1fr}}
+    .tile{border:1px solid var(--line2);border-radius:var(--r2);background:rgba(255,255,255,.03);padding:14px;position:relative;overflow:hidden}
+    .tile:before{content:"";position:absolute;inset:-2px;opacity:.35;pointer-events:none;background: radial-gradient(520px 240px at 20% 10%, rgba(41,98,255,.20), transparent 60%);}
+    .tile>*{position:relative}
+    .tile img{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.02)}
+    .tile b{display:block;margin-top:10px}
+    .tile p{margin:6px 0 0;color:var(--muted);font-weight:850;font-size:13px}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    @media (max-width:980px){.split{grid-template-columns:1fr}}
+    .metric{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03);font-weight:900;color:var(--muted)}
+    .metric b{color:var(--txt)}
+    canvas{width:100%;height:220px;border-radius:18px;border:1px solid var(--line2);background:rgba(255,255,255,.02)}
+    details{border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03);padding:10px 12px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:950}
+    details p{margin:8px 0 0;color:var(--muted);font-weight:850;font-size:13px}
+    footer{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:850}
+    .reveal{opacity:0;transform:translateY(10px);transition: opacity .55s ease, transform .55s ease}
+    .reveal.on{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <div class="topnote">Please note: Team will never DM you. Verify social links only via this website. Never share seed phrase / private key.</div>
+  <div class="nav">
+    <div class="navin">
+      <div class="brand">
+        <div class="logo"><img src="assets/logo.svg" alt="logo" onerror="this.style.display='none'"></div>
+        <div class="name"><b>HELIOGRID <span class="small">($HLG)</span></b><span>Energy-backed compute access • Europe</span></div>
+      </div>
+      <div class="navlinks">
+        <a href="#tokenomics">Tokenomics</a><a href="#ecosystem">Ecosystem</a><a href="#live">Live Solar</a><a href="#faq">FAQ</a>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn blue" href="dashboard.html">Dashboard</a>
+        <a class="btn" href="whitepaper.html">Whitepaper</a>
+        <a class="btn cta" href="#presale">Buy $HLG</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="card reveal">
+        <div class="chipRow">
+          <span class="chip b">Base • USDC-only</span>
+          <span class="chip g">Token = Access + Payment</span>
+          <span class="chip o">+400% presale curve</span>
+          <span class="chip v">LP lock 48 months</span>
+        </div>
+        <h1>Solar-backed compute.<br/>One token. One dashboard.</h1>
+        <p class="lead">HELIOGRID makes pricing easy: buy $HLG, convert to credits, start instances. Presale funds build-out; after launch, $HLG is the payment rail for compute.</p>
+        <div class="kpis">
+          <div class="kpi"><b>$30M</b><span>Hardcap</span></div>
+          <div class="kpi"><b>≤ 90</b><span>Days presale</span></div>
+          <div class="kpi"><b>+400%</b><span>End curve</span></div>
+          <div class="kpi"><b>14 mo</b><span>Staged unlock</span></div>
+        </div>
+        <div class="mediaGrid">
+          <div class="media" id="m1"><img src="assets/solar_park.png" alt="Solar park" onerror="mediaFail('m1')"><div class="cap">Solar park • trackers</div></div>
+          <div class="media" id="m2"><img src="assets/containers_racks.png" alt="Containers / racks" onerror="mediaFail('m2')"><div class="cap">Containers • racks • security</div></div>
+        </div>
+        <div class="small" style="margin-top:12px">Utility token. No guaranteed returns. Access + payments + credits.</div>
+      </div>
+
+      <div class="card reveal" id="presale">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+          <div><b style="font-size:18px">Presale</b><div class="small">USDC-only • Base • ends on cap or time</div></div>
+          <div class="small" id="countdown">Ends in: 89d 23h 59m</div>
+        </div>
+        <div class="rows">
+          <div class="r"><span>Raised</span><b id="raised">$11,400,000</b></div>
+          <div class="r"><span>Hardcap</span><b>$30,000,000</b></div>
+          <div class="bar"><i id="barFill"></i></div>
+          <div class="small" id="progressText">0% filled</div>
+        </div>
+        <div class="section">
+          <div class="small">Current price (demo)</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px"><div style="font-size:26px;font-weight:1100" class="mono" id="price">0.025</div><div class="small">USDC / HLG</div></div>
+          <div class="small">End of presale target = +400% price curve (example).</div>
+        </div>
+        <div class="section">
+          <div class="small">Amount (USDC)</div>
+          <input id="usdc" class="input" type="number" min="10" step="10" placeholder="e.g. 500">
+          <div class="small" style="margin-top:6px">Min 10 • Max 50,000</div>
+        </div>
+        <div class="section">
+          <div class="small">Estimated HLG (demo)</div>
+          <input id="hlgOut" class="input" disabled value="—">
+        </div>
+        <div class="section" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn cta" onclick="buyMock()">Buy (demo)</button>
+          <a class="btn" href="#tokenomics">View tokenomics</a>
+        </div>
+        <div class="small" style="margin-top:10px">After launch: $HLG → credits → start compute → billed per minute.</div>
+      </div>
+    </section>
+
+    <section class="card reveal section">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap">
+        <div><div class="h2">Featured in (placeholders)</div><div class="small">Replace with your real media logos when you have them.</div></div>
+        <a class="btn" href="#">Press kit</a>
+      </div>
+      <div class="media" id="m3" style="margin-top:12px;min-height:120px"><img src="assets/featured_strip.png" alt="Featured strip" onerror="mediaFail('m3')"><div class="cap">Press / Media logos strip</div></div>
+    </section>
+
+    <section class="card reveal section" id="ecosystem">
+      <div class="h2">HELIOGRID Ecosystem</div>
+      <div class="small">Simple, product-first modules — not buzzwords.</div>
+      <div class="grid3">
+        <div class="tile"><img src="assets/eco_energy.svg" alt="Energy"><b>Energy Layer</b><p>Solar-first energy + battery buffer. Grid + generator only for fallback.</p></div>
+        <div class="tile"><img src="assets/eco_ai.svg" alt="Compute"><b>Compute & AI</b><p>On-demand compute in containers. Auto-scale driven by demand.</p></div>
+        <div class="tile"><img src="assets/eco_treasury.svg" alt="Treasury"><b>Treasury</b><p>Revenues flow into expansion + treasury to strengthen token utility.</p></div>
+        <div class="tile"><img src="assets/eco_builder.svg" alt="Access"><b>Credits & Access</b><p>$HLG unlocks dashboard, pays for credits, and starts compute.</p></div>
+        <div class="tile"><img src="assets/eco_launchpad.svg" alt="Presale"><b>Presale Engine</b><p>90-day max window, USDC-only, hardcap 30M, clean allocations.</p></div>
+        <div class="tile"><img src="assets/eco_defi.svg" alt="Payments"><b>Payments</b><p>Simple packages — predictable pricing.</p></div>
+      </div>
+    </section>
+
+    <section class="card reveal section" id="tokenomics">
+      <div class="h2">Tokenomics</div>
+      <div class="small">Clear allocation + vesting to reduce sell shocks. (Edit anytime.)</div>
+      <div class="split">
+        <div>
+          <div class="metric"><span>Total supply</span><b>1,000,000,000 HLG</b></div>
+          <div class="metric"><span>Presale</span><b>55%</b></div>
+          <div class="metric"><span>Liquidity</span><b>15%</b></div>
+          <div class="metric"><span>Treasury</span><b>15%</b></div>
+          <div class="metric"><span>Team</span><b>10%</b></div>
+          <div class="metric"><span>Community</span><b>5%</b></div>
+        </div>
+        <div>
+          <canvas id="tokChart" width="900" height="420"></canvas>
+          <div class="small" style="margin-top:8px">Unlock: 40% at TGE, 60% linear over 14 months. LP lock 48 months.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal section" id="live">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap">
+        <div><div class="h2">Live Solar Park</div><div class="small">Connect telemetry later via config.js. Demo data included.</div></div>
+        <a class="btn blue" href="live.html">Open Live View</a>
+      </div>
+      <div class="split">
+        <div>
+          <div class="metric"><span>Current power</span><b id="p_now">— kW</b></div>
+          <div class="metric"><span>Today energy</span><b id="e_today">— kWh</b></div>
+          <div class="metric"><span>Battery SoC</span><b id="soc">— %</b></div>
+          <div class="metric"><span>Status</span><b id="status">—</b></div>
+        </div>
+        <div>
+          <canvas id="solarChart" width="900" height="420"></canvas>
+          <div class="small" style="margin-top:8px">Endpoint: <span class="mono">HELIOGRID_SOLAR_ENDPOINT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal section" id="faq">
+      <div class="h2">FAQs</div>
+      <div class="small">Short answers, no fluff.</div>
+      <div style="margin-top:12px">
+        <details open><summary>What is HELIOGRID?</summary><p>Solar-backed compute platform where $HLG is used for access and payments via credits.</p></details>
+        <details><summary>How do I receive tokens?</summary><p>Presale purchase is USDC-only. Claim rules and DEX listing are published in the official docs and dashboard.</p></details>
+        <details><summary>Is there guaranteed profit?</summary><p>No. Utility token. No promised returns.</p></details>
+        <details><summary>How do I use the token for compute?</summary><p>Hold $HLG → dashboard → convert to credits → start compute → billed per minute.</p></details>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> HELIOGRID • Europe</div>
+      <div>Links: <a href="#" style="text-decoration:underline">X</a> • <a href="#" style="text-decoration:underline">TG</a> • <a href="whitepaper.html" style="text-decoration:underline">Docs</a></div>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    function mediaFail(id){
+      const el=document.getElementById(id);
+      if(el) el.innerHTML='<div class="fallback">Image not found.<br><span class="small">Keep <span class="mono">assets/</span> next to <span class="mono">index.html</span></span></div>';
+    }
+
+    const hardcap=30000000; let raised=11400000;
+    const priceStart=0.025, priceEnd=0.125; // +400%
+
+    function fmtUSD(n){return '$'+n.toLocaleString('en-US')}
+    function pct(){return Math.min(100, Math.round((raised/hardcap)*100))}
+    function updateProgress(){
+      document.getElementById('raised').textContent=fmtUSD(raised);
+      document.getElementById('barFill').style.width=pct()+'%';
+      document.getElementById('progressText').textContent=pct()+'% filled';
+      const cur=priceStart+(priceEnd-priceStart)*(pct()/100);
+      document.getElementById('price').textContent=cur.toFixed(3);
+      calcEst();
+    }
+    function calcEst(){
+      const v=Number(document.getElementById('usdc').value||0);
+      if(!v){document.getElementById('hlgOut').value='—';return;}
+      const p=Number(document.getElementById('price').textContent||priceStart);
+      document.getElementById('hlgOut').value=Math.floor(v/p).toLocaleString('en-US')+' HLG (est.)';
+    }
+    function buyMock(){
+      const v=Number(document.getElementById('usdc').value||0);
+      if(v<10) return alert('Min top-up is 10 USDC.');
+      if(v>50000) return alert('Max per buyer is 50,000 USDC.');
+      raised=Math.min(hardcap, raised+v); updateProgress();
+      alert('Demo UI only. Next: connect wallet + USDC presale contract on Base.');
+    }
+    document.getElementById('usdc').addEventListener('input', calcEst);
+
+    const end=Date.now()+(89*24*3600+23*3600+59*60)*1000;
+    setInterval(()=>{
+      const ms=Math.max(0,end-Date.now());
+      const d=Math.floor(ms/(24*3600*1000));
+      const h=Math.floor((ms%(24*3600*1000))/(3600*1000));
+      const m=Math.floor((ms%(3600*1000))/(60*1000));
+      document.getElementById('countdown').textContent=`Ends in: ${d}d ${h}h ${m}m`;
+    },1000);
+
+    const io=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    document.getElementById('y').textContent=new Date().getFullYear();
+
+    function lineChart(canvas, points){
+      const ctx=canvas.getContext('2d'); const w=canvas.width,h=canvas.height;
+      ctx.clearRect(0,0,w,h);
+      ctx.globalAlpha=.22; ctx.strokeStyle='white'; ctx.lineWidth=1;
+      for(let x=0;x<=w;x+=100){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+      for(let y=0;y<=h;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+      ctx.globalAlpha=1;
+      if(!points||points.length<2) return;
+      const maxY=Math.max(...points.map(p=>p.y)), minY=Math.min(...points.map(p=>p.y));
+      const pad=24,x0=pad,y0=pad,x1=w-pad,y1=h-pad;
+      const X=i=>x0+(i/(points.length-1))*(x1-x0);
+      const Y=v=>{const denom=(maxY-minY)||1; const t=(v-minY)/denom; return y1-t*(y1-y0);};
+      const grad=ctx.createLinearGradient(0,0,w,0); grad.addColorStop(0,'#2962FF'); grad.addColorStop(1,'#23E6A8');
+      ctx.lineWidth=3; ctx.strokeStyle=grad;
+      ctx.beginPath(); ctx.moveTo(X(0),Y(points[0].y)); for(let i=1;i<points.length;i++) ctx.lineTo(X(i),Y(points[i].y)); ctx.stroke();
+      ctx.globalAlpha=.16; ctx.fillStyle=grad; ctx.lineTo(X(points.length-1),y1); ctx.lineTo(X(0),y1); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
+      ctx.fillStyle='rgba(234,240,255,.85)'; ctx.font='14px ui-sans-serif,system-ui'; ctx.fillText('Trend', x0, y0-6);
+    }
+
+    const tok=Array.from({length:15},(_,i)=>({x:i,y:(i==0?40:40+(60*(i/14)))}));
+    lineChart(document.getElementById('tokChart'), tok);
+
+    async function fetchSolar(){
+      try{
+        const r=await fetch(window.HELIOGRID_SOLAR_ENDPOINT||'./demo_solar.json',{cache:'no-store'});
+        const data=await r.json();
+        document.getElementById('p_now').textContent=(data.power_kw??'—')+' kW';
+        document.getElementById('e_today').textContent=(data.energy_today_kwh??'—')+' kWh';
+        document.getElementById('soc').textContent=(data.battery_soc_pct??'—')+' %';
+        document.getElementById('status').textContent=(data.status??'—');
+        const series=(data.series||[]).slice(-48).map((p,i)=>({x:i,y:p.kw}));
+        lineChart(document.getElementById('solarChart'), series);
+      }catch(e){ document.getElementById('status').textContent='No data (connect endpoint)'; }
+    }
+    fetchSolar(); setInterval(fetchSolar,5000);
+
+    updateProgress();
+  </script>
+</body>
+</html>
